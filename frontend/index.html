@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gyro Streamer</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="background-ornament"></div>
+    <main class="shell">
+      <header class="hero">
+        <h1>Realtime Gyro Stream</h1>
+        <p>
+          Stream rotation data straight from your iPhone's sensors to any device on
+          your network. Choose how you want to participate below.
+        </p>
+      </header>
+
+      <section class="card mode-card" id="mode-card">
+        <h2>Select a mode</h2>
+        <div class="mode-grid">
+          <button class="mode-btn" data-mode="sender">
+            📱 Stream from this device
+          </button>
+          <button class="mode-btn" data-mode="viewer">
+            🖥️ Watch a stream
+          </button>
+        </div>
+        <p class="hint">
+          Tip: When streaming from your phone, connect to the same Wi‑Fi network
+          as the computer that's watching, then open this page using the
+          computer's local IP address.
+        </p>
+      </section>
+
+      <section class="card stream-card hidden" id="stream-card">
+        <div class="card-header">
+          <h2 id="panel-title">Gyroscope Stream</h2>
+          <span class="status" id="status-badge">Offline</span>
+        </div>
+
+        <div class="banner hidden" id="secure-banner">
+          <strong>Secure connection required.</strong>
+          iOS will only display the motion permission prompt when this page is served
+          from <abbr title="Hypertext Transfer Protocol Secure">HTTPS</abbr> or
+          <code>localhost</code>. Follow the README instructions to enable a secure
+          tunnel or certificate if you see instant denials.
+        </div>
+
+        <div class="grid">
+          <div class="info-stack">
+            <div class="info">
+              <span class="label">Mode</span>
+              <span class="value" id="mode-label">—</span>
+            </div>
+            <div class="info">
+              <span class="label">Last update</span>
+              <span class="value" id="last-update">—</span>
+            </div>
+            <div class="info">
+              <span class="label">Connected viewers</span>
+              <span class="value" id="viewer-count">0</span>
+            </div>
+          </div>
+
+          <div class="chart" aria-live="polite">
+            <div class="axis" data-axis="alpha">
+              <div class="axis-label">Yaw (α)</div>
+              <div class="axis-bar">
+                <div class="axis-fill"></div>
+              </div>
+              <div class="axis-value">0°/s</div>
+            </div>
+            <div class="axis" data-axis="beta">
+              <div class="axis-label">Pitch (β)</div>
+              <div class="axis-bar">
+                <div class="axis-fill"></div>
+              </div>
+              <div class="axis-value">0°/s</div>
+            </div>
+            <div class="axis" data-axis="gamma">
+              <div class="axis-label">Roll (γ)</div>
+              <div class="axis-bar">
+                <div class="axis-fill"></div>
+              </div>
+              <div class="axis-value">0°/s</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta sender-only hidden" id="permission-block">
+          <p>
+            iOS requires motion access to be explicitly granted. Tap the button
+            below and confirm the prompt to start streaming.
+          </p>
+          <button class="primary" id="permission-btn">Allow motion access</button>
+        </div>
+
+        <div class="log" id="event-log" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/static/app.js"></script>
+  </body>
+</html>
